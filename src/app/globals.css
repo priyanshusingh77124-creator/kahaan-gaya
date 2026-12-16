@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Kahaan Gaya design tokens: see CLAUDE.md for roles */
+@theme inline {
+  --color-steel: #d9dde0;
+  --color-steel-light: #eef0f2;
+  --color-steel-dark: #5b656d;
+  --color-ink: #17233a;
+
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-sign: var(--font-khand), var(--font-mukta), sans-serif;
+}
+
+/* One paper colour for each kind of spending. Outside @theme, because Tailwind drops theme colours it doesn't see used. */
+:root {
+  --ticket-stock: #ffb9ca;
+  --ticket-travel: #cde887;
+  --ticket-food: #ffc885;
+  --ticket-bills: #a8d8f4;
+  --ticket-people: #ffe071;
+  --ticket-other: #dac9f5;
+}
+
+html { color-scheme: light; -webkit-tap-highlight-color: transparent; }
+body { background: var(--color-steel); color: var(--color-ink); font-size: 1.125rem; line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+@layer components {
+  .btn {
+    display: inline-flex; min-height: 2.875rem; align-items: center; justify-content: center; border-radius: 4px; background: var(--color-ink);
+    color: #fff; padding: 0.35rem 1.2rem; font-weight: 700; line-height: 1.25; cursor: pointer; transition: background-color 150ms, transform 150ms;
+  }
+  .btn:hover { background: #2c4170; }
+  .btn:active { transform: scale(0.97); }
+  .chip { min-height: 2.5rem; border: 2px solid var(--color-ink); border-radius: 4px; padding: 0.15rem 0.7rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 150ms; }
+  .chip:hover { background: #fff; }
+  .text-link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  .text-link:hover { text-decoration-thickness: 4px; }
+
+  /* The conductor's rack: a brushed metal bar with a pad of tickets clipped under it */
+  .rack-bar {
+    position: relative; z-index: 1; height: 1.75rem; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 3px), linear-gradient(#f5f7f8, #aab3b9 42%, #d5dadd 55%, #87919a);
+    box-shadow: 0 3px 5px rgb(23 35 58 / 0.35);
+  }
+  .rack-bar::before, .rack-bar::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #6c767e 70%); transform: translateY(-50%); }
+  .rack-bar::before { left: 8px; }
+  .rack-bar::after { right: 8px; }
+
+  .ticket { background: var(--paper); padding: 0.55rem clamp(0.4rem, 2vw, 0.75rem); }
+  .ticket + .ticket { border-top: 2px dashed rgb(23 35 58 / 0.45); }
+  /* A torn bottom edge */
+  .pad { --bite: 7px; padding-bottom: var(--bite); mask: radial-gradient(circle var(--bite) at 50% 100%, transparent 98%, #000) 50% 100% / calc(var(--bite) * 2.6) 100% repeat-x; background: var(--paper); }
+  .ticket-new { animation: issue 450ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: top; }
+}
+
+@keyframes issue { from { transform: translateY(-60%); clip-path: inset(60% 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
