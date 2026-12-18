@@ -1,6 +1,6 @@
 # Kahaan Gaya
 
-An expense bot you text like a friend. "450 petrol" and it's written down. A portfolio demo by [HeadScratch](https://headscratch.vercel.app). The sample spending is made up.
+An expense bot you text like a friend. "450 petrol" and it's written down. A portfolio demo by [HeadScratch](https://headscratch.in). The sample spending is made up.
 
 **Live:** https://kahaan-gaya.vercel.app
 

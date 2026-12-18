@@ -96,7 +96,7 @@ export const site = {
   footer: {
     text: "Kahaan Gaya is a demo by HeadScratch. It isn’t connected to Telegram the company.",
     link: "Want a bot for your business?",
-    href: "https://headscratch.vercel.app/#contact",
+    href: "https://headscratch.in/#contact",
   },
 
   /** Days ago, what was typed */
