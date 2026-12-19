@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Khand, Mukta } from "next/font/google";
 import { HireLink } from "@/components/HireLink";
 import { site } from "@/data/site";
+import { PreviewFor } from "@/components/PreviewFor";
 import "./globals.css";
 
 const mukta = Mukta({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-mukta", display: "swap" });
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#message" className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10">
           {site.skipLink}
         </a>
+        <PreviewFor copy={site.preview} />
         {children}
         <footer className="bg-ink text-white [&_:focus-visible]:outline-white">
           <p className="mx-auto max-w-6xl px-4 py-6 sm:px-8">

@@ -11,6 +11,17 @@ export const site = {
   url: "https://kahaan-gaya.vercel.app",
   skipLink: "Skip to the chat",
   newTab: "(opens in a new tab)",
+  /** Personal previews for cold messages: ?for=Business+Name&city=City. See PreviewFor. */
+  preview: {
+    names: [],
+    madeFor: "Preview made for {name}.",
+    note: "The spending here is made up. Yours would record your own, straight from Telegram.",
+    cta: "Make it mine",
+    dismiss: "Close the preview bar",
+    whatsapp: "919555895510",
+    message: "Hi Priyanshu! I saw the expense bot preview you made for {name}. I’d like to talk about one like it.",
+    newTab: "(opens in a new tab)",
+  },
   /** The bot's Telegram name without the @. Leave empty until it's switched on. */
   telegram: "",
 
