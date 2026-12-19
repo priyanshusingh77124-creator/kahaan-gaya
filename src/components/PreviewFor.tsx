@@ -21,6 +21,9 @@ export type PreviewCopy = {
 const KEY = "headscratch-preview";
 const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "INPUT"]);
 const ATTRIBUTES = ["alt", "aria-label", "title", "placeholder"];
+/** Sentences saying the business is made up keep its made-up name, so nobody reads that theirs is */
+const HONEST = /made.up|demo|fictional|not real|isn.t real/i;
+const SENTENCE = "p, li, small, figcaption, footer, dd, td, h1, h2, h3, h4";
 
 type Preview = { name: string; city: string; plain: boolean };
 
@@ -58,7 +61,9 @@ function swapNames(root: Node, names: string[], name: string) {
       }
     } else if (node.parentElement && !SKIP.has(node.parentElement.tagName) && !node.parentElement.closest("[data-preview-bar]")) {
       const value = node.nodeValue ?? "";
-      if (names.some((n) => value.includes(n))) node.nodeValue = swap(value);
+      if (!names.some((n) => value.includes(n))) continue;
+      const sentence = node.parentElement.closest(SENTENCE) ?? node.parentElement;
+      if (!HONEST.test(sentence.textContent ?? "")) node.nodeValue = swap(value);
     }
   }
   if (names.some((n) => document.title.includes(n))) document.title = swap(document.title);
@@ -80,7 +85,6 @@ export function PreviewFor({ copy }: { copy: PreviewCopy }) {
     document.documentElement.dataset.preview = "on";
     const names = copy.names.filter((n) => n && !found.name.includes(n));
     if (names.length === 0) return;
-    swapNames(document.body, names, found.name);
     // Pages and replies that appear later (other pages, chat answers) get the name too
     const observer = new MutationObserver((changes) => {
       for (const change of changes) {
@@ -88,8 +92,21 @@ export function PreviewFor({ copy }: { copy: PreviewCopy }) {
         change.addedNodes.forEach((node) => swapNames(node, names, found.name));
       }
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
+    // Wait until React has finished bringing the page to life, or changed text would not match what it expects
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      swapNames(document.body, names, found.name);
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", idle);
+      observer.disconnect();
+    };
   }, [preview, copy.names]);
 
   if (!preview || !open) return null;
